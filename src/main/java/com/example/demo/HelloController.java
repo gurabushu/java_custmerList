@@ -10,9 +10,9 @@ import java.util.Map;
 @RestController
 public class HelloController {
 
-    @GetMapping("/api/greeting")
-    public Map<String, String> hello(@RequestParam(defaultValue = "ゲスト") String name) {
-        String message = String.format("こんにちは、%sさん！", name);
+    @GetMapping("/greet")
+    public Map<String, String> greet(@RequestParam String name) {
+        String message = "こんにちは、" + name + "さん！";
         return Collections.singletonMap("message", message);
     }
 

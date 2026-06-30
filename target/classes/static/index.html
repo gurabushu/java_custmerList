@@ -9,19 +9,25 @@
     input, button { font-size: 16px; padding: 8px; }
     button { margin-left: 8px; }
     #message { margin-top: 16px; font-size: 18px; color: #333; }
+    .nav{display: flex; align-items: center; margin-bottom: 16px;}
   </style>
 </head>
 <body>
   <h1>簡単な Spring Boot Web アプリ</h1>
-  <p>名前を入力して挨拶メッセージを取得できます。</p>
+  <div class="nav">
+  <p>顧客管理ツールアプリ</p>
+  <button id="showPageBtn" type="button">顧客一覧</button>
+  </div>
 
   <input id="name" type="text" placeholder="名前を入力" />
-  <button id="greet">挨拶する</button>
-
-  <div id="message">ここに挨拶が表示されます。</div>
+  <input id="email" type="email" placeholder="メールアドレスを入力" />
+  <input id="phone" type="tel" placeholder="電話番号を入力" />
+  <button id="greet">登録</button>
+ 
 
   <script>
     const button = document.getElementById('greet');
+    const showPageBtn = document.getElementById('showPageBtn');
     const message = document.getElementById('message');
 
     button.addEventListener('click', async () => {
@@ -29,6 +35,10 @@
       const response = await fetch('/api/greeting?name=' + encodeURIComponent(name));
       const data = await response.json();
       message.textContent = data.message;
+    });
+
+    showPageBtn.addEventListener('click', () => {
+      window.location.href = '/show.html';
     });
   </script>
 </body>
