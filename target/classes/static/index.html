@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>簡単な Web アプリ</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 24px; }
+    input, button { font-size: 16px; padding: 8px; }
+    button { margin-left: 8px; }
+    #message { margin-top: 16px; font-size: 18px; color: #333; }
+  </style>
+</head>
+<body>
+  <h1>簡単な Spring Boot Web アプリ</h1>
+  <p>名前を入力して挨拶メッセージを取得できます。</p>
+
+  <input id="name" type="text" placeholder="名前を入力" />
+  <button id="greet">挨拶する</button>
+
+  <div id="message">ここに挨拶が表示されます。</div>
+
+  <script>
+    const button = document.getElementById('greet');
+    const message = document.getElementById('message');
+
+    button.addEventListener('click', async () => {
+      const name = document.getElementById('name').value || 'ゲスト';
+      const response = await fetch('/api/greeting?name=' + encodeURIComponent(name));
+      const data = await response.json();
+      message.textContent = data.message;
+    });
+  </script>
+</body>
+</html>
